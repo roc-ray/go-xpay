@@ -41,3 +41,15 @@ type SubmitSubscribePayOrderReq struct {
 func (c *Client) SubmitSubscribePayOrder(ctx context.Context, req SubmitSubscribePayOrderReq) error {
 	return c.post(ctx, "/xpay/submit_subscribe_pay_order", req, requestOptions{needPaySig: true}, nil)
 }
+
+// CancelSubscribeContractReq 取消订阅合约（解约）请求体
+type CancelSubscribeContractReq struct {
+	Openid          string `json:"openid"`            // 用户的openid
+	OutContractCode string `json:"out_contract_code"` // 签约时传入的协议号
+}
+
+// CancelSubscribeContract 取消订阅合约（POST /xpay/cancel_subscribe_contract）。
+// 解约成功后微信通过 cancel_contract_notify 通知；已解约的协议重复解约视为成功。
+func (c *Client) CancelSubscribeContract(ctx context.Context, req CancelSubscribeContractReq) error {
+	return c.post(ctx, "/xpay/cancel_subscribe_contract", req, requestOptions{needPaySig: true}, nil)
+}

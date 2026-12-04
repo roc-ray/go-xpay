@@ -44,8 +44,10 @@ func (c *Client) SubmitSubscribePayOrder(ctx context.Context, req SubmitSubscrib
 
 // CancelSubscribeContractReq 取消订阅合约（解约）请求体
 type CancelSubscribeContractReq struct {
-	Openid          string `json:"openid"`            // 用户的openid
-	OutContractCode string `json:"out_contract_code"` // 签约时传入的协议号
+	Openid            string `json:"openid"`             // 用户的openid
+	TerminationReason string `json:"termination_reason"` // 解约原因（必填）
+	ProductId         string `json:"product_id"`         // 道具id，需为订阅制道具（必填）
+	OutContractCode   string `json:"out_contract_code"`  // 签约时传入的协议号
 }
 
 // CancelSubscribeContract 取消订阅合约（POST /xpay/cancel_subscribe_contract）。
